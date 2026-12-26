@@ -24,8 +24,8 @@ export const TAKES: Take[] = [
     K(R.kalender, ['udin', 'prop:calendar'], 'MS', -14, 4, 42, {push: 1.06}),
     K(T('kalender', 'kita.'), 'udin', 'MCU', -6, 2, 40, {move: 'push', lead: 0.4, dur: 1.0, push: 1.04})]},
   {name: 'pulang', why: 'sunset walk home, calm', keys: [
-    K(R.pulang, 'udin', 'MS', 12, 3, 42, {push: 1.04}),
-    K(T('pulang', 'jahat.'), 'udin', 'FS', -18, 4, 44, {move: 'arc', lead: 0.4, dur: 1.2, push: 1.03})]},
+    K(R.pulang, 'udin', 'MS', 12, 3, 42, {push: 1.02, creep: 1}),
+    K(T('pulang', 'jahat.'), 'udin', 'FS', 12, 4, 44, {move: 'pull', lead: 0.6, dur: 2.0, push: 1.01, creep: 1})]},
 ];
 export const KICKS: Kick[] = [];
 export const WHIPS: Whip[] = [];

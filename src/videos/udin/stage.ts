@@ -44,9 +44,7 @@ export function stage(f: number): Stage {
         gaze: [1.05, 1.25, 6.55], sweat: true}));
       break;
     case 'pulang': {
-      const u = Math.min(1, lf / Math.max(1, s.len - 60));
-      const x = -1.25 + 2.0 * (u * u * (3 - 2 * u));
-      P.push(udin([x, 0, 7.2], {...seq(lf, [[0, 'idle', 'worried'], [W('pulang', 'jawab.') + 6, 'present', 'neutral'], [W('pulang', "'Saya") - 4, 'nod', 'happy'], [W('pulang', 'jahat.') + 10, 'walk', 'happy'], [s.len - 55, 'proud', 'grin']]),
+      P.push(udin([-0.2, 0, 7.2], {...seq(lf, [[0, 'idle', 'worried'], [W('pulang', 'jawab.') + 6, 'present', 'neutral'], [W('pulang', "'Saya") - 4, 'nod', 'happy'], [W('pulang', 'jahat.') + 10, 'walk', 'happy'], [s.len - 55, 'proud', 'grin']]),
         gaze: 'cam', say: SAY_CEK}));
       break;
     }
