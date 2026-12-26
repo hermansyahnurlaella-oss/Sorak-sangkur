@@ -1,0 +1,36 @@
+name: render
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install ffmpeg and Chrome dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libxext6 libxi6 libx11-xcb1 libcups2 libpango-1.0-0 libcairo2
+      - name: Install dependencies
+        run: npm ci
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Decode voice
+        run: base64 -d public/udin/voice.mp3.b64 > public/udin/voice.mp3
+      - name: Typecheck
+        run: npx tsc --noEmit -p src/videos/udin/tsconfig.json
+      - name: Render Udin (Preview 540x960)
+        run: VIDEO=udin npx remotion render src/index.ts Preview out/udin.mp4 --gl=angle --timeout=120000 --concurrency=2
+      - name: Verify output
+        run: ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=nw=1 out/udin.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: udin-video
+          path: out/udin.mp4
+          retention-days: 30
