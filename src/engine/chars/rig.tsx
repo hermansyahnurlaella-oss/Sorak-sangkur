@@ -756,10 +756,12 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
   const XR = !!fx.xray;
-  const thigh = XR ? xrayLimb(SK.T, 0.034, 0.03) : limbTex('leg', SK.T), shin = XR ? xrayLimb(SK.S, 0.03, 0.025) : limbTex('shin', SK.S), foot = XR ? xrayHand(0.03) : footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress' || L.outfit === 'gown');
+  const thigh = XR ? xrayLimb(SK.T, 0.034, 0.03) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveU', SK.T, L.pants ?? '#39415a') : limbTex('leg', SK.T),   // UDIN: shorts cover the thigh
+    shin = XR ? xrayLimb(SK.S, 0.03, 0.025) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveF', SK.S, L.skin, '') : limbTex('shin', SK.S),   // UDIN: bare lower legs under the shorts
+    foot = XR ? xrayHand(0.03) : footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress' || L.outfit === 'gown');
   const slv = c.sleeve ? (typeof c.sleeve === 'string' ? c.sleeve : (L as any).main ?? '#f2eee4') : '';
   const ua = XR ? xrayLimb(SK.UA, 0.03, 0.026) as any : slv ? limbTex('sleeveU', SK.UA, slv) : L.armCol ? limbTex('sleeveU', SK.UA, L.armCol) : rolled ? limbTex('sleeveU', SK.UA, L.main) : limbTex(big ? 'bigU' : 'arm', SK.UA, FACE),
-    fa = XR ? xrayLimb(SK.FA, 0.026, 0.022) as any : slv ? limbTex('sleeveF', SK.FA, slv, '') : L.armCol ? limbTex('sleeveF', SK.FA, L.armCol, '') : rolled ? limbTex('sleeveF', SK.FA, '#3a2a2c', L.main) : limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
+    fa = XR ? xrayLimb(SK.FA, 0.026, 0.022) as any : L.outfit === 'tshirt' ? limbTex('sleeveF', SK.FA, L.skin, '') : slv ? limbTex('sleeveF', SK.FA, slv, '') : L.armCol ? limbTex('sleeveF', SK.FA, L.armCol, '') : rolled ? limbTex('sleeveF', SK.FA, '#3a2a2c', L.main) : limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
   const ex = EXPR[p.expr], eo = (p as any).eyeO as EyeK | undefined;
   const eyeK: EyeK = fs.eye ?? eo ?? (p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? 'blink' : ex.e);
   // skin (flood rises over 8 f from the closed-eye frame of the switch, wave keeps moving)
@@ -819,9 +821,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                   <Part p={XR ? xrayHeadTex(c.who) : headTex(c.who, view, sk)} />
                   {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress */}
                   {!back && !XR && <group renderOrder={GO} position={[turnX, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
-                    <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
-                    <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
-                    <Part p={mouthTex(ex.m, p.vis, vk)} x={p.look * 0.016 + (side ? 0.012 : 0) + 0.004} y={-0.112} z={0.001} />
+                    <Part p={eyesTex(eyeK, p.look * 2.2, !!L.handsome)} x={p.look * 0.024} y={-0.004} z={0.001} />
+                    <Part p={browsTex(ex.b, !!L.handsome)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
+                    <Part p={mouthTex(ex.m, p.vis, vk, !!L.handsome)} x={p.look * 0.016 + (side ? 0.012 : 0) + 0.004} y={-0.112} z={0.001} />
                     <Part p={accTex(c.who)} z={0.002} />
                     {blush > 0 && <Part p={blushTex()} y={-0.058} z={0.0006} op={blush} />}
                   </group>}

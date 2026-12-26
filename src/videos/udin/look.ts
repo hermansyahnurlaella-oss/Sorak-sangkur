@@ -25,5 +25,6 @@ export const TRANSITIONS = [
 ];
 export const CAPTIONS = [{from: 0, to: 999, y: 0.72}];
 export const CAPTION_STYLE = {proper: ['udin'], size: 66, stroke: 9, weight: 800, font: '"Arial Rounded MT Bold", "Arial Black", sans-serif', shadow: 4, shadowA: 0.5};
+export const WATERMARK = 'RUANG GELAP';   // channel watermark, top-left (engine render overlay)
 export const KEYS: never[] = [];
 export const LOOK_DEBUG = false;

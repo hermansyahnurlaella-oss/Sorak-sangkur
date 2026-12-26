@@ -13,7 +13,7 @@ const SAY_SIAP = {words: sayRange(WORDS_REAL, "'Siap,", "Pak.'", {after: 7})};
 const SAY_TOLONG = {words: sayRange(WORDS_REAL, "'Tolong,", "lagi.'", {after: 9})};
 const SAY_CEK = {words: sayRange(WORDS_REAL, "'Saya", "ya.'", {after: 38})};
 const udin = (p: V3, extra: Partial<PersonP> = {}): PersonP =>
-  ({who: 'udin', p, seed: 7, prop: 'phone', propHand: 'R', sleeve: '#2f6fd0', ...extra});
+  ({who: 'udin', p, seed: 7, prop: 'phone', propHand: 'R', sleeve: '#1d1b21', ...extra});
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [];
   K.push({p: [6.75, 0, 10.6], ry: Math.PI, col: '#2f4f6a'}, {p: [-6.75, 0, 10.6], ry: Math.PI, col: '#a8443a'});

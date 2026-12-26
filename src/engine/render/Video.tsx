@@ -55,6 +55,19 @@ const Side: React.FC<{S: SideState; width: number; height: number; d: any; z: nu
   </AbsoluteFill>
 );
 
+/** small channel watermark, top-left safe margin; per-video opt-in via look.ts WATERMARK (string or {text}) */
+const Watermark: React.FC<{width: number}> = ({width}) => {
+  const W = (LOOKCFG as any).WATERMARK as string | {text: string} | undefined;
+  const text = typeof W === 'string' ? W : W?.text;
+  if (!text) return null;
+  const k = width / 1080;
+  return <div style={{position: 'absolute', zIndex: 7, left: 44 * k, top: 52 * k,
+    fontFamily: '"Arial Rounded MT Bold", "Arial Black", sans-serif', fontSize: 36 * k, fontWeight: 800,
+    letterSpacing: 3 * k, lineHeight: 1, color: 'rgba(255,255,255,.94)', opacity: 0.92,
+    WebkitTextStroke: `${3.5 * k}px rgba(20,14,32,.85)`, paintOrder: 'stroke fill',
+    textShadow: `0 ${3 * k}px ${8 * k}px rgba(10,6,20,.55)`, pointerEvents: 'none', whiteSpace: 'nowrap'}}>{text}</div>;
+};
+
 export const Video: React.FC = () => {
   const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30;
   const d = useSetData();
@@ -86,6 +99,7 @@ export const Video: React.FC = () => {
       {dip > 0 && <AbsoluteFill style={{zIndex: 4, backgroundColor: '#0d0a14', opacity: dip}} />}
       {flashOv > 0 && <AbsoluteFill style={{zIndex: 5, backgroundColor: '#f2f6ff', opacity: flashOv}} />}
       <AbsoluteFill style={{zIndex: 6}}><Caption rt={rt} width={width} height={height} S={P} /></AbsoluteFill>
+      <Watermark width={width} />
       {((LOOKCFG as any).LOOK_DEBUG || process.env.REMOTION_LOOK_DEBUG) && <div style={{position: 'absolute', zIndex: 7, left: 6, top: 6, color: '#ff0', font: `${Math.round(width / 40)}px monospace`, textShadow: '0 0 3px #000', whiteSpace: 'pre'}}>
         {`f${fr} ${P.cam.shot} ${tr ? tr.t.kind + ' k' + tr.k : ''}\nspeed ${P.speed.toFixed(0)}%W/s blur ${P.blur.toFixed(2)}\ndof ${P.dof.px.toFixed(1)}px @${P.dof.focus.toFixed(2)}m`}</div>}
     </AbsoluteFill>

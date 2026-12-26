@@ -31,16 +31,16 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   // VIDEO5 lightning (1700s Italy)
   | 'inventor' | 'priest' | 'bellringer' | 'townA' | 'townB' | 'townC' | 'townD' | 'townE' | 'townF'
   // VIDEO5 glassdrop (1660s court)
-  | 'udin'  // UDIN series: young employee, blue shirt, phone in right hand
+  | 'udin'  // UDIN series: handsome young man, short black wavy midpart, black RUANG GELAP tee + shorts, phone in right hand
   | 'rupert' | 'king' | 'duke' | 'captain' | 'courtierA' | 'courtierB' | 'courtierC' | 'courtierD' | 'jester' | 'ambassador' | 'footman';
 export type View = 'front' | 'side' | 'back';
-type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'curls' | 'bigwig' | 'powder' | 'wispy' | 'ringlets';
+type HairStyle = 'part' | 'midpart' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'curls' | 'bigwig' | 'powder' | 'wispy' | 'ringlets';
 export type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'flatcap' | 'saturno' | 'tricorn' | 'bonnet' | 'kerchief' | 'cavalier' | 'crown' | 'morion' | 'jester' | 'furhat' | 'turban';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'apron' | 'cassock' | 'robe' | 'gown' | 'waistcoat' | 'buffcoat' | 'royal' | 'frock' | 'armor' | 'motley' | 'kaftan' | 'livery';
+type Outfit = 'suit' | 'hoodie' | 'tshirt' | 'vest' | 'overalls' | 'dress' | 'kid' | 'apron' | 'cassock' | 'robe' | 'gown' | 'waistcoat' | 'buffcoat' | 'royal' | 'frock' | 'armor' | 'motley' | 'kaftan' | 'livery';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string; handsome?: boolean;  // UDIN: anime face (almond eyes, neat brows, small nose, warm skin)
   // VIDEO5 costume options
   stache?: 'brush' | 'pencil' | 'handlebar' | 'thin';   // mustache kind (mustache: true = 'brush')
   shawl?: string; plume?: string; sash?: string; hood?: boolean; goggles?: boolean; rolled?: boolean; armCol?: string; paleHands?: boolean; glove?: string;   // rolled = rolled shirt sleeves (cream upper arm, bare forearm)
@@ -82,7 +82,7 @@ export const LOOKS: Record<Who, Look> = {
   townE: {skin: '#fbeadb', hair: '#c89a5a', hairStyle: 'wave', hat: 'bonnet', hatCol: '#fbf6ea', hatBand: '#3f7a9a', outfit: 'gown', main: '#3f9a8c', second: '#f8f0e0', accent: '#2f6f73', apron: true, hem: 0.28, scale: 0.97, shoe: '#7a3b22'},
   townF: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'kid', outfit: 'waistcoat', main: '#c8913a', second: '#f4ead6', accent: '#7a3b22', pants: '#3a4a6b', scale: 0.88, headK: 1.04, shoe: '#3a2620'},
   // ---- VIDEO5 glassdrop: 1660s English court (crimson / royal blue / buff / gold) ----
-  udin: {skin: '#f0d2b6', hair: '#1e1612', hairStyle: 'part', outfit: 'suit', main: '#2f6fd0', second: '#f4f8ff', accent: '#d0532f', pants: '#2c3449', shoe: '#2a1d1a'},
+  udin: {handsome: true, skin: '#f3c99b', hair: '#161210', hairStyle: 'midpart', outfit: 'tshirt', main: '#1d1b21', second: '#ffffff', accent: '#e85d2a', pants: '#39415a', shoe: '#26202a'},  // Abdul: short black wavy centre-part, BLACK tee 'RUANG GELAP', SHORTS
   rupert: {skin: '#f4dcc6', hair: '#2a1c18', hairStyle: 'curls', hat: 'cavalier', hatCol: '#2a2430', hatBand: '#b2391f', plume: '#f4f0ea', outfit: 'buffcoat', main: '#c89a62', second: '#f6f2e8', accent: '#b2391f', sash: '#b2391f', pants: '#3a3030', stache: 'pencil', hem: 0.15, shoe: '#2a1d1a'},
   king: {skin: '#f4dcc6', hair: '#1e1614', hairStyle: 'bigwig', hat: 'crown', hatCol: '#e8b830', hatBand: '#b8282c', outfit: 'royal', main: '#b8282c', second: '#f8f6f0', accent: '#e8b830', stache: 'pencil', hem: 0.3, wide: 1.08, shoe: '#2a1d1a'},
   duke: {skin: '#f8e6d6', hair: '#d3cbe0', hairStyle: 'powder', hatCol: '#2a2440', hatBand: '#e0b040', plume: '#f4f0ea', paleHands: true, outfit: 'frock', main: '#3d5a9a', second: '#f8f4ea', accent: '#e0b040', pants: '#2c3449', hem: 0.14, shoe: '#16161c'},
@@ -133,7 +133,7 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   townD:      {w: 1.06, h: 0.96, jaw: 0.16, sq: 2.45, sk: 0.03, lean: 0.016, tilt: -0.16},  // wide square
   townE:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: 0.03, lean: -0.014, tilt: -0.06},
   townF:      {w: 1.01, h: 0.98, jaw: 0.0, sq: 2.05, sk: -0.03, lean: 0.0, tilt: 0.0},
-  udin:       {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.15, sk: 0.03, lean: -0.015, tilt: -0.08},
+  udin:       {w: 0.96, h: 1.02, jaw: 0.05, sq: 2.28, sk: 0.0, lean: -0.01, tilt: 0},   // handsome: soft-firm jaw, symmetric, slightly narrower
   rupert:     {w: 0.98, h: 1.01, jaw: -0.05, sq: 2.3, sk: 0.02, lean: -0.01, tilt: -0.14},  // long bean, calm hero
   king:       {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // upright, symmetric (stiff = royal)
   duke:       {w: 0.97, h: 1.02, jaw: -0.1, sq: 2.1, sk: -0.04, lean: -0.022, tilt: 0.0},   // narrow egg, nose in the air
@@ -438,6 +438,8 @@ export function sackFor(who: Who, view: View): Sack {
     case 'royal': return {t: wt / 2 * 1.06, m: wb / 2 * 1.04 * bl, my: 0.5, b: wb / 2 * 1.2, us: 0.24, ub: 0.025, hem: 0.016, lean: ln, fr, bk};
     case 'armor': return {t: wt / 2 * 1.04, m: wb / 2 * 1.04 * bl, my: 0.42, b: wb / 2 * 0.94, us: 0.2, ub: 0.1, hem: 0.004, lean: ln, fr, bk};
     case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
+    case 'hoodie': return {t: wt / 2 * 1.03, m: wb / 2 * 1.07, my: 0.55, b: wb / 2 * 0.98, us: 0.23, ub: 0.11, hem: 0.004, lean: ln, fr, bk};   // relaxed hoodie body
+    case 'tshirt': return {t: wt / 2 * 1.0, m: wb / 2 * 1.02, my: 0.55, b: wb / 2 * 0.97, us: 0.22, ub: 0.1, hem: 0.004, lean: ln, fr, bk};   // UDIN: regular black tee
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'overalls': return {t: wt / 2 * 1.04, m: wb / 2 * 1.05, my: 0.45, b: wb / 2 * 0.9, us: 0.17, ub: 0.14, hem: 0.004, lean: ln, fr: side ? 0.12 : 0, bk};
     case 'vest': return {t: wt / 2 * 0.98, m: wb / 2 * 1.02, my: 0.58, b: wb / 2 * 0.9, us: 0.26, ub: 0.16, hem: 0.004, lean: ln, fr, bk};
@@ -485,6 +487,65 @@ export function bodyTex(who: Who, view: View, kneel = false): PartTex {
         if (!side) { lineP([[0, top + 0.21], [0, L.apron ? -0.22 : bot - 0.085]], 0.005, 'rgba(36,23,38,.55)'); for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.012, y, 0.011, 0, 7); fillInk(g, '#d9c9a8', 0.004); } }
         else for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.115, y, 0.01, 0, 7); fillInk(g, '#d9c9a8', 0.004); }
         if (!side) { g.beginPath(); g.moveTo(-0.13, top + 0.16); g.lineTo(-0.095, top + 0.13); g.lineTo(-0.08, top + 0.16); g.closePath(); fillInk(g, '#f4ead6', 0.004); lineP([[-0.14, top + 0.163], [-0.07, top + 0.163]], 0.005); }
+      }
+    } else if (L.outfit === 'tshirt') {
+      // UDIN (Abdul): BLACK short-sleeve tee with white RUANG GELAP chest print, SHORTS below
+      band(bot - 0.085, bot + 0.1, L.pants!);
+      if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(255,255,255,.18)');
+      g.fillStyle = '#2b2830'; g.fillRect(-0.5, bot - 0.125, 1, 0.04);   // tee hem band
+      lineP([[-0.5, bot - 0.125], [0.5, bot - 0.125]], 0.005, 'rgba(255,255,255,.14)');
+      for (const x of [-0.13, -0.05, 0.06, 0.14]) lineP([[x * 0.8, top + 0.3], [x, bot - 0.16]], 0.004, 'rgba(255,255,255,.07)');   // soft cloth folds
+      if (!back) {
+        const cx = fx * 0.085;
+        // crew neckline: skin crescent + ribbed collar
+        g.beginPath(); g.ellipse(cx, top + 0.022, side ? 0.05 : 0.078, 0.04, 0, 0, Math.PI); fillInk(g, '#100e13', 0.007);
+        g.beginPath(); g.ellipse(cx, top + 0.016, side ? 0.038 : 0.06, 0.03, 0, 0, Math.PI); g.fillStyle = L.skin; g.fill();
+        g.beginPath(); g.ellipse(cx, top + 0.026, side ? 0.05 : 0.078, 0.042, 0, Math.PI * 0.08, Math.PI * 0.92); g.lineWidth = 0.012; g.strokeStyle = '#322e38'; g.stroke();
+      }
+      if (!side && !back) {
+        // chest print: RUANG / GELAP stacked, bold white, readable at Short size
+        g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '900 0.056px "Arial Black", Arial, sans-serif';
+        g.fillStyle = 'rgba(0,0,0,.45)'; g.fillText('RUANG', 0.003, top + 0.203); g.fillText('GELAP', 0.003, top + 0.268);
+        g.fillStyle = '#ffffff'; g.fillText('RUANG', 0, top + 0.2); g.fillText('GELAP', 0, top + 0.265);
+        g.fillStyle = L.accent; g.fillRect(-0.085, top + 0.302, 0.17, 0.011);   // orange underline accent
+        g.restore();
+      }
+    } else if (L.outfit === 'hoodie') {
+      // UDIN (Abdul): BLACK hoodie, white drawstrings, kangaroo pocket, ribbed hem, SHORTS below
+      band(bot - 0.085, bot + 0.1, L.pants!);
+      if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(255,255,255,.18)');
+      // ribbed hem band just above the trousers
+      g.fillStyle = '#322e3a'; g.fillRect(-0.5, bot - 0.135, 1, 0.05);
+      lineP([[-0.5, bot - 0.135], [0.5, bot - 0.135]], 0.006); lineP([[-0.5, bot - 0.085], [0.5, bot - 0.085]], 0.006);
+      for (let x = -0.3; x < 0.3; x += 0.018) lineP([[x, bot - 0.133], [x, bot - 0.087]], 0.003, 'rgba(36,23,38,.25)');
+      // soft cloth folds
+      for (const x of [-0.13, -0.05, 0.06, 0.14]) lineP([[x * 0.8, top + 0.24], [x, bot - 0.16]], 0.004, 'rgba(36,23,38,.16)');
+      if (back) {
+        // centre seam of the hood + back yoke line
+        lineP([[0, top + 0.02], [0, top + 0.16]], 0.005, 'rgba(36,23,38,.4)');
+        g.beginPath(); g.moveTo(-0.5, top + 0.17); g.quadraticCurveTo(0, top + 0.21, 0.5, top + 0.17); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.3)'; g.stroke();
+      } else {
+        const cx = fx * 0.085;
+        // hood opening / neckline (darker inner hood crescent)
+        g.beginPath(); g.ellipse(cx, top + 0.028, side ? 0.055 : 0.085, 0.045, 0, 0, Math.PI); fillInk(g, '#100e13', 0.007);
+        g.beginPath(); g.ellipse(cx, top + 0.02, side ? 0.04 : 0.062, 0.032, 0, 0, Math.PI); g.fillStyle = L.skin; g.fill();
+        // white drawstrings with aglets
+        for (const sx of side ? [1] : [-1, 1]) {
+          const x0 = cx + sx * 0.032;
+          lineP([[x0, top + 0.055], [x0 + sx * 0.012, top + 0.16], [x0 + sx * 0.006, top + 0.235]], 0.017, INK);
+          lineP([[x0, top + 0.055], [x0 + sx * 0.012, top + 0.16], [x0 + sx * 0.006, top + 0.235]], 0.01, L.second);
+          g.beginPath(); g.arc(x0 + sx * 0.006, top + 0.242, 0.009, 0, 7); fillInk(g, L.second, 0.004);
+        }
+        // kangaroo pocket with slanted openings
+        const px = side ? 0.045 : 0, pw = side ? 0.085 : 0.115, py0 = bot - 0.27, py1 = bot - 0.14;
+        g.beginPath();
+        g.moveTo(px - pw, py1); g.lineTo(px - pw + 0.035, py0); g.lineTo(px + pw - 0.035, py0); g.lineTo(px + pw, py1);
+        g.quadraticCurveTo(px, py1 + 0.012, px - pw, py1); g.closePath();
+        fillInk(g, '#2a2731', thin);
+        lineP([[px - pw + 0.004, py1 - 0.004], [px - pw + 0.038, py0 + 0.004]], 0.009, 'rgba(36,23,38,.55)');
+        if (!side) lineP([[px + pw - 0.004, py1 - 0.004], [px + pw - 0.038, py0 + 0.004]], 0.009, 'rgba(36,23,38,.55)');
+        g.setLineDash([0.008, 0.007]); lineP([[px - pw + 0.016, py1 - 0.012], [px - pw + 0.045, py0 + 0.012], [px + pw - 0.045, py0 + 0.012], [px + pw - 0.016, py1 - 0.012]], 0.0035, 'rgba(244,241,234,.55)'); g.setLineDash([]);
       }
     } else if (L.outfit === 'vest') {
       // cream shirt, mustard sweater vest, bow tie, trousers
@@ -571,6 +632,18 @@ function hairFront(g: G, L: Look, rx: number, ry: number) {
   if (st === 'slick') { g.beginPath(); g.moveTo(-rx * 0.5, -ry * 0.85); g.quadraticCurveTo(0, -ry * 1.05, rx * 0.5, -ry * 0.88); g.lineWidth = 0.012; g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke(); }
   if (st === 'bob' || st === 'wave' || st === 'bun') { brush(g, [rx * 0.22, -ry * 0.82], [-rx * 0.35, -ry * 0.75], [-rx * 0.85, -ry * 0.2], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.32, -ry * 0.8], [rx * 0.8, -ry * 0.7], [rx * 0.98, -ry * 0.15], 0.002, 0.007, 0.001, SC); }
   if (st === 'wave') { g.lineWidth = 0.007; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * rx * 1.05, -ry * 0.1); g.quadraticCurveTo(s * rx * 0.92, ry * 0.05, s * rx * 1.08, ry * 0.2); g.quadraticCurveTo(s * rx * 1.2, ry * 0.32, s * rx * 1.0, ry * 0.45); g.stroke(); } }
+  if (st === 'midpart') {   // UDIN: strands sweep away from the centre part, down the curtains; soft sheen each side
+    for (const sd of [-1, 1]) {
+      brush(g, [sd * rx * 0.04, -ry * 0.8], [sd * rx * 0.55, -ry * 0.78], [sd * rx * 0.88, -ry * 0.3], 0.002, 0.008, 0.001, SC);
+      brush(g, [sd * rx * 0.1, -ry * 0.92], [sd * rx * 0.62, -ry * 0.9], [sd * rx * 0.98, -ry * 0.45], 0.002, 0.006, 0.001, SC);
+      brush(g, [sd * rx * 0.86, -ry * 0.18], [sd * rx * 1.0, -ry * 0.02], [sd * rx * 0.94, ry * 0.1], 0.002, 0.008, 0.001, SC);
+      brush(g, [sd * rx * 0.7, -ry * 0.55], [sd * rx * 0.98, -ry * 0.22], [sd * rx * 0.9, ry * 0.04], 0.002, 0.006, 0.001, SC);
+      brush(g, [sd * rx * 0.18, -ry * 0.72], [sd * rx * 0.52, -ry * 0.66], [sd * rx * 0.78, -ry * 0.34], 0.004, 0.011, 0.001, 'rgba(165,195,235,.4)');
+      brush(g, [sd * rx * 0.3, -ry * 0.88], [sd * rx * 0.66, -ry * 0.84], [sd * rx * 0.92, -ry * 0.52], 0.003, 0.008, 0.001, 'rgba(165,195,235,.3)');
+    }
+    // clear centre parting line
+    brush(g, [0, -ry * 1.02], [0, -ry * 0.9], [0, -ry * 0.74], 0.003, 0.007, 0.002, 'rgba(255,255,255,.5)');
+  }
   if (st === 'kid') { for (const [x, a] of [[-0.3, -0.5], [0.0, 0], [0.32, 0.5]]) { g.save(); g.translate(rx * x, -ry * 1.04); g.rotate(a); g.beginPath(); g.moveTo(-0.025, 0.02); g.lineTo(0.0, -0.05); g.lineTo(0.025, 0.02); g.closePath(); fillInk(g, col, 0.009); g.restore(); } }
 }
 // path-only twin of hairFront (for the cel band + outline)
@@ -583,6 +656,23 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
     g.quadraticCurveTo(rx * 0.84, -ry * 0.05, rx * 0.6, -ry * 0.48); g.lineTo(rx * 0.28, -ry * 0.74);   // SHAPE: side part notch + swept bang
     g.quadraticCurveTo(-rx * 0.1, -ry * 0.36, -rx * 0.68, -ry * 0.28); g.quadraticCurveTo(-rx * 0.86, -ry * 0.05, -rx * 0.8, ry * 0.46);
     g.quadraticCurveTo(-rx * 0.98, ry * 0.6, -rx * 1.24, ry * 0.66); g.lineTo(-rx * 1.14, ry * 0.5);
+  } else if (st === 'midpart') {
+    // UDIN (Abdul, shorter): centre-parted wavy hair, tips ~0.24 ry (just below eye line / upper ear, NOT jaw)
+    // wavy outer silhouette (reference): scalloped sides, tips flicking outward above the ears
+    g.moveTo(-rx * 1.14, ry * 0.0);
+    g.quadraticCurveTo(-rx * 1.25, -ry * 0.08, -rx * 1.12, -ry * 0.2);
+    g.quadraticCurveTo(-rx * 1.26, -ry * 0.34, -rx * 1.08, -ry * 0.46);
+    g.ellipse(0, -ry * 0.1, rx * 1.1, ry * 1.07, 0, Math.PI * 1.04, Math.PI * 1.96);
+    g.quadraticCurveTo(rx * 1.26, -ry * 0.34, rx * 1.12, -ry * 0.2);
+    g.quadraticCurveTo(rx * 1.25, -ry * 0.08, rx * 1.14, ry * 0.0);
+    g.lineTo(rx * 1.2, ry * 0.14);                                     // right tip flicks outward, upper ear
+    g.quadraticCurveTo(rx * 0.84, ry * 0.08, rx * 0.8, -ry * 0.06);   // inner edge clear of eyes/brows
+    g.quadraticCurveTo(rx * 0.78, -ry * 0.34, rx * 0.42, -ry * 0.56); // sweeping up to the part
+    g.quadraticCurveTo(rx * 0.16, -ry * 0.68, 0, -ry * 0.7);           // centre part notch
+    g.quadraticCurveTo(-rx * 0.16, -ry * 0.68, -rx * 0.42, -ry * 0.56);
+    g.quadraticCurveTo(-rx * 0.78, -ry * 0.34, -rx * 0.8, -ry * 0.04);
+    g.quadraticCurveTo(-rx * 0.84, ry * 0.08, -rx * 1.2, ry * 0.14);   // left tip flicks outward
+    g.closePath();
   } else if (st === 'bun') {
     g.moveTo(-rx * 1.0, -ry * 0.02); g.ellipse(0, -ry * 0.06, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
     g.quadraticCurveTo(rx * 0.95, -ry * 0.5, rx * 0.45, -ry * 0.55); g.quadraticCurveTo(rx * 0.12, -ry * 0.6, 0, -ry * 0.78);
@@ -606,14 +696,14 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
 function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   const P = () => {
     if (view === 'back') {
-      if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
+      if (L.hairStyle === 'bob' || L.hairStyle === 'wave' || L.hairStyle === 'midpart') { const dp = L.hairStyle === 'midpart' ? -0.1 : 0;   /* UDIN shorter back */ g.moveTo(-rx * 1.14, ry * (0.5 + dp)); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * (0.42 + dp)); g.lineTo(0, ry * (0.56 + dp)); g.lineTo(-rx * 0.5, ry * (0.42 + dp)); g.closePath(); }
       else { // FACES: RC back of head = white ball under a dark hair CAP: lower edge at ear height with a pointed nape, crown whorl
         const lo = L.hat ? 0.36 : 0.4;   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
         g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03);
         g.quadraticCurveTo(rx * 0.6, ry * (lo + 0.24), rx * 0.12, ry * (lo + 0.3)); g.lineTo(0, ry * (lo + 0.38)); g.lineTo(-rx * 0.12, ry * (lo + 0.3));
         g.quadraticCurveTo(-rx * 0.6, ry * (lo + 0.24), -rx * 1.0, ry * lo); }
     } else {
-      const long = L.hairStyle === 'bob' || L.hairStyle === 'wave';
+      const long = L.hairStyle === 'bob' || L.hairStyle === 'wave';   // UDIN midpart is short at side/back too
       g.moveTo(rx * 0.55, -ry * 0.82);
       g.quadraticCurveTo(rx * 0.1, -ry * 0.45, -rx * 0.12, -ry * 0.2);
       g.quadraticCurveTo(-rx * 0.3, long ? ry * 0.3 : ry * 0.05, long ? -rx * 0.3 : -rx * 0.45, long ? ry * 0.7 : ry * 0.6);
@@ -643,15 +733,29 @@ export function headTex(who: Who, view: View, sk?: Skin): PartTex {
     if (big) wigBack(g, L, rx, ry, view);
     const hp = headPts(who, view, rx, ry), P = () => poly(g, hp), S = SHAPES[who];
     inkUnder(g, P);
-    g.beginPath(); P(); g.fillStyle = sk?.pale ? '#e6e9f0' : FACE; g.fill();   // FACES: near-white ball for everybody
+    g.beginPath(); P();
+    if (who === 'udin' && !sk?.pale) { const gr = g.createLinearGradient(0, -ry, 0, ry); gr.addColorStop(0, '#f9dcb4'); gr.addColorStop(0.55, '#f5cf9f'); gr.addColorStop(1, '#eebd8a'); g.fillStyle = gr; }   // UDIN: warm anime skin, not white ball
+    else g.fillStyle = sk?.pale ? '#e6e9f0' : FACE;   // FACES: near-white ball for everybody else
+    g.fill();
     if (sk?.flood || sk?.green || sk?.soot) { g.save(); g.beginPath(); P(); g.clip(); faceSkin(g, sk, rx * S.w, ry * S.h); g.restore(); }
     celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (RC faces stay white)
     g.beginPath(); P(); inkS(g);
     if (sk?.spikes || sk?.soot) hairSpikes(g, L, rx, ry, !!sk?.soot);
+    if (who === 'udin' && view === 'front') for (const sd of [-1, 1]) {   // UDIN ears peek below the shorter hair
+      g.beginPath(); ell(g, sd * rx * 0.99, ry * 0.2, rx * 0.12, ry * 0.17); fillInk(g, '#f0bd8d', 0.008);
+      g.beginPath(); g.arc(sd * rx * 0.99, ry * 0.2, rx * 0.055, sd > 0 ? -1.1 : Math.PI - 1.1, sd > 0 ? 1.1 : Math.PI + 1.1); g.lineWidth = 0.0045; g.strokeStyle = 'rgba(146,84,58,.65)'; g.stroke(); }
     if (view === 'front') { if (big || L.hairStyle === 'wispy') wigFront(g, L, rx, ry); else if (!(sk?.spikes || sk?.soot)) hairFront(g, L, rx, ry); }
     else if (big || L.hairStyle === 'wispy') wigFront(g, L, rx, ry, view); else if (!(sk?.spikes || sk?.soot) || view === 'back') hairSideBack(g, L, rx, ry, view);
-    if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
-    if (view === 'back' && !big && L.hairStyle !== 'bob' && L.hairStyle !== 'wave') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
+    if (view === 'side' && (L.hairStyle !== 'midpart' || who === 'udin')) { g.beginPath(); ell(g, -rx * 0.18, ry * 0.14, 0.03 * k, 0.042 * k); fillInk(g, who === 'udin' ? '#f0bd8d' : L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.14, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.strokeStyle = 'rgba(146,84,58,.7)'; g.stroke(); }
+    if (view === 'back' && !big && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'midpart') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
+    if (view === 'front' && who === 'udin') {   // UDIN handsome: soft cheek shade + gentle firm jaw + chin light
+      for (const sd of [-1, 1]) {
+        g.beginPath(); ell(g, sd * rx * 0.56, ry * 0.36, rx * 0.3, ry * 0.2); g.fillStyle = 'rgba(232,158,108,.09)'; g.fill();
+        brush(g, [sd * rx * 0.68, ry * 0.3], [sd * rx * 0.54, ry * 0.64], [sd * rx * 0.18, ry * 0.88], 0.001, 0.009, 0.001, 'rgba(150,90,58,.16)');
+        brush(g, [sd * rx * 0.6, ry * 0.18], [sd * rx * 0.48, ry * 0.34], [sd * rx * 0.34, ry * 0.42], 0.001, 0.008, 0.001, 'rgba(255,240,220,.35)');
+      }
+      g.beginPath(); ell(g, 0, ry * 0.82, rx * 0.22, ry * 0.1); g.fillStyle = 'rgba(255,238,214,.14)'; g.fill();
+    }
     if (view === 'back' && !big) { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
   });
 }
@@ -1025,12 +1129,38 @@ export const EXPR: Record<Expr, ExprDef> = {
 };
 const EX = 0.075;   // eye half spacing
 /** q = pupil offset step (-2..2, toward the gaze target) for eyes that have whites; black-oval eyes move as a whole (rig) */
-export function eyesTex(k: EyeK, q = 0): PartTex {
+export function eyesTex(k: EyeK, q = 0, handsome = false): PartTex {   // handsome = UDIN anime almond eyes
   q = Math.max(-2, Math.min(2, Math.round(q))); const px = q * 0.0085;
-  return mk(`eyes2:${k}:${q}`, 0.36, 0.18, 0.18, 0.09, 1300, (g) => {
+  return mk(`eyes3:${k}:${q}:${handsome ? 'H' : ''}`, 0.36, 0.18, 0.18, 0.09, 1300, (g) => {
     for (const s of [-1, 1]) {
       const x = s * EX; let kk = k;
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
+      if (handsome && ['dot', 'tall', 'lid', 'lidLow', 'blinkHalf', 'half', 'tired', 'wide', 'white', 'tiny'].includes(kk)) {
+        // UDIN: calm almond eye - white almond, dark-brown iris, twin highlights, tapered upper lash
+        const spec: Record<string, [number, number, number, number]> = {   // [halfW, halfH, irisR, irisY]
+          dot: [0.034, 0.027, 0.016, 0.002], tall: [0.036, 0.034, 0.018, 0.0], lid: [0.036, 0.026, 0.016, 0.006],
+          lidLow: [0.036, 0.022, 0.015, 0.007], blinkHalf: [0.035, 0.014, 0.013, 0.007], half: [0.035, 0.022, 0.015, 0.007],
+          tired: [0.035, 0.021, 0.014, 0.007], wide: [0.042, 0.036, 0.015, 0.003], white: [0.045, 0.04, 0.013, 0.003], tiny: [0.047, 0.043, 0.008, 0.002]};
+        const [w, h, ir, iy] = spec[kk];
+        const almond = () => { g.moveTo(x - w, 0.002); g.quadraticCurveTo(x - w * 0.35, -h, x + w * 0.45, -h * 0.82); g.quadraticCurveTo(x + w, -h * 0.25, x + w, 0.002); g.quadraticCurveTo(x + w * 0.4, h, x - w * 0.45, h * 0.82); g.quadraticCurveTo(x - w, h * 0.3, x - w, 0.002); g.closePath(); };
+        g.beginPath(); almond(); g.fillStyle = '#fffdf8'; g.fill();
+        g.save(); g.beginPath(); almond(); g.clip();
+        g.beginPath(); g.arc(x + px, iy, ir, 0, 7); g.fillStyle = '#3a2418'; g.fill();
+        g.beginPath(); g.arc(x + px, iy, ir * 0.58, 0, 7); g.fillStyle = '#140d0a'; g.fill();
+        g.beginPath(); g.arc(x + px - ir * 0.38, iy - ir * 0.42, Math.max(0.0035, ir * 0.3), 0, 7); g.fillStyle = '#fff'; g.fill();
+        g.beginPath(); g.arc(x + px + ir * 0.34, iy + ir * 0.4, Math.max(0.002, ir * 0.16), 0, 7); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill();
+        g.restore();
+        brush(g, [x - s * w, 0.002], [x - s * w * 0.1, -h - 0.004], [x + s * (w + 0.006), -0.004], 0.003, 0.0105, 0.004, '#241612');   // upper lash, flick at outer corner
+        brush(g, [x - s * w * 0.72, h * 0.62], [x, h + 0.002], [x + s * w * 0.72, h * 0.5], 0.002, 0.0045, 0.002, 'rgba(90,52,36,.55)');   // soft lower lid
+        if (kk === 'tired') brush(g, [x - 0.026, 0.034], [x, 0.042], [x + 0.026, 0.032], 0.002, 0.005, 0.002, 'rgba(120,72,50,.5)');
+        continue;
+      }
+      if (handsome && (kk === 'happy' || kk === 'closed' || kk === 'blink')) {   // UDIN: gentle tapered arcs + tiny outer flick
+        if (kk === 'happy') brush(g, [x - s * 0.028, 0.008], [x, -0.03], [x + s * 0.03, 0.004], 0.003, 0.010, 0.003, '#241612');
+        else if (kk === 'closed') brush(g, [x - s * 0.026, -0.004], [x, 0.024], [x + s * 0.028, -0.006], 0.003, 0.0095, 0.003, '#241612');
+        else brush(g, [x - s * 0.028, 0.005], [x, 0.011], [x + s * 0.03, 0.002], 0.003, 0.0095, 0.003, '#241612');
+        continue;
+      }
       g.beginPath();
       if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
       else if (kk === 'tall') { ell(g, x, -0.002, 0.021, 0.033); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.007, -0.014, 0.0068, 0, 7); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(x + 0.006, 0.012, 0.003, 0, 7); g.fill(); }
@@ -1059,13 +1189,13 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
   });
 }
 /** SHAPE: brows are wedges - thick blunt inner end (24 mm), tapering to a point outside (was a uniform 15 mm stroke) */
-export function browsTex(k: BrowK): PartTex {
-  return mk(`brows3:${k}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
+export function browsTex(k: BrowK, handsome = false): PartTex {   // handsome = UDIN neat tapered brows
+  return mk(`brows4:${k}:${handsome ? 'H' : ''}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
     if (k === 'none') return;
     for (const s of [-1, 1]) {
       // FACES: RC brows are blunt dark slabs 4-6 % HW thick, ~23 % HW long, close to the eyes, always tilted
-      const i = s * 0.022, o = s * 0.134, W0 = 0.029, WM = 0.026, W1 = 0.011;
-      const b = (y0: number, cy: number, y1: number, w0 = W0, ii = i) => brush(g, [ii, y0], [(ii + o) / 2, cy], [o, y1], w0, WM, W1);
+      const i = s * (handsome ? 0.027 : 0.022), o = s * (handsome ? 0.128 : 0.134), W0 = handsome ? 0.016 : 0.029, WM = handsome ? 0.017 : 0.026, W1 = handsome ? 0.003 : 0.011;
+      const b = (y0: number, cy: number, y1: number, w0 = W0, ii = i) => brush(g, [ii, y0], [(ii + o) / 2, cy], [o, y1], w0, WM, W1, handsome ? '#2a1c16' : INK);
       if (k === 'flat') b(0.01, -0.004, -0.004);
       else if (k === 'up') b(0.002, -0.026, -0.002);
       else if (k === 'high') b(-0.016, -0.044, -0.018);
@@ -1085,10 +1215,10 @@ const FAM: Record<MouthK, Fam> = {line: 'flat', smile: 'smile', grin: 'smile', t
 const LEGACY: Record<string, string> = {M: 'rest', A: 'A', E: 'E', O: 'O'};
 const MOUTH_IN = '#6a1e2a', TONGUE = '#e8737a';
 /** m = resting mouth of the expression; v = viseme ('rest' draws m); k = size (0.72 in-between, 1, 1.08 stressed) */
-export function mouthTex(m: MouthK, v: string = 'rest', k = 1): PartTex {
+export function mouthTex(m: MouthK, v: string = 'rest', k = 1, handsome = false): PartTex {   // handsome = UDIN natural lips/smile
   v = LEGACY[v] ?? v; const fam = FAM[m] ?? 'flat', kq = Math.round(k * 20) / 20;
-  return mk(`mouth3:${m}:${v}:${kq}`, 0.36, 0.28, 0.18, 0.09, 1300, (g) => {
-    const L = 0.0095; g.strokeStyle = INK; g.lineWidth = L;
+  return mk(`mouth4:${m}:${v}:${kq}:${handsome ? 'H' : ''}`, 0.36, 0.28, 0.18, 0.09, 1300, (g) => {
+    const L = handsome ? 0.0075 : 0.0095, LIP = handsome ? '#7a3b2e' : INK; g.strokeStyle = LIP; g.lineWidth = L;
     const y0 = -0.012;
     /** D mouth: top edge (corners lifted by `cu`), round bottom of depth h; teeth band = tf of h; tongue */
     const openD = (w: number, h: number, tf = 0.25, tongue = 0.55, cu = 0, bottomTeeth = 0) => {
@@ -1099,13 +1229,13 @@ export function mouthTex(m: MouthK, v: string = 'rest', k = 1): PartTex {
       if (tf > 0) { g.beginPath(); g.moveTo(-w * 1.1, y0 - 0.03); g.lineTo(w * 1.1, y0 - 0.03); g.lineTo(w * 1.1, y0 + h * tf - cu * 0.5); g.quadraticCurveTo(0, y0 + h * tf + 0.004, -w * 1.1, y0 + h * tf - cu * 0.5); g.closePath(); g.fillStyle = '#fff'; g.fill();
         g.beginPath(); g.moveTo(-w * 1.1, y0 + h * tf - cu * 0.5); g.quadraticCurveTo(0, y0 + h * tf + 0.004, w * 1.1, y0 + h * tf - cu * 0.5); g.lineWidth = 0.0045; g.strokeStyle = 'rgba(36,23,38,.55)'; g.stroke(); }
       if (bottomTeeth > 0) { g.beginPath(); g.moveTo(-w, y0 + h); g.lineTo(w, y0 + h); g.lineTo(w, y0 + h * (1 - bottomTeeth)); g.quadraticCurveTo(0, y0 + h * (1 - bottomTeeth) - 0.006, -w, y0 + h * (1 - bottomTeeth)); g.closePath(); g.fillStyle = '#fff'; g.fill(); }
-      g.restore(); g.beginPath(); P(); inkS(g, L);
+      g.restore(); g.beginPath(); P(); inkS(g, L, LIP);
     };
     const oval = (w: number, h: number, tongue = true) => {
       const P = () => ell(g, 0.003, y0 + h / 2, w, h / 2);
       g.beginPath(); P(); g.fillStyle = MOUTH_IN; g.fill();
       if (tongue) { g.save(); g.beginPath(); P(); g.clip(); g.beginPath(); ell(g, 0.003, y0 + h * 0.98, w * 0.7, h * 0.3); g.fillStyle = TONGUE; g.fill(); g.restore(); }
-      g.beginPath(); P(); inkS(g, L);
+      g.beginPath(); P(); inkS(g, L, LIP);
     };
     const teethBox = (w: number, h: number, gap: number, cy = 0.006, cu = 0) => { // rounded box of teeth (reference "grin" / grid G)
       const P = () => { const r = Math.min(h / 2, 0.02), t = cy - h / 2, b = cy + h / 2; g.moveTo(-w + r, t - cu); g.quadraticCurveTo(0, t + cu * 0.2, w - r, t - cu); g.quadraticCurveTo(w, t - cu, w, t + r - cu); g.lineTo(w, b - r); g.quadraticCurveTo(w, b, w - r, b); g.quadraticCurveTo(0, b + cu * 0.5, -w + r, b); g.quadraticCurveTo(-w, b, -w, b - r); g.lineTo(-w, t + r - cu); g.quadraticCurveTo(-w, t - cu, -w + r, t - cu); g.closePath(); };
@@ -1115,7 +1245,7 @@ export function mouthTex(m: MouthK, v: string = 'rest', k = 1): PartTex {
       g.lineWidth = 0.005; g.strokeStyle = INK; const n = Math.max(2, Math.round(w / 0.019));
       for (let i = -n + 1; i < n; i++) { g.beginPath(); g.moveTo(i * (w / n), cy - h / 2 - 0.02); g.lineTo(i * (w / n), cy + h / 2 + 0.02); g.stroke(); }
       g.beginPath(); g.moveTo(-w, gap > 0 ? cy - gap / 2 : cy); g.lineTo(w, gap > 0 ? cy - gap / 2 : cy); if (gap > 0) { g.moveTo(-w, cy + gap / 2); g.lineTo(w, cy + gap / 2); } g.stroke();
-      g.restore(); g.beginPath(); P(); inkS(g, L);
+      g.restore(); g.beginPath(); P(); inkS(g, L, LIP);
     };
     // ---------------- talking visemes (Rick measured: open 28-35 % HW = 0.145-0.18 m wide) ----------------
     if (v !== 'rest') {
@@ -1126,6 +1256,15 @@ export function mouthTex(m: MouthK, v: string = 'rest', k = 1): PartTex {
       if (v === 'A') { openD(0.076 * s, (fam === 'yell' ? 0.104 : 0.09) * s, 0.22, 0.75, cu * 0.7); return; }
       if (v === 'O') { oval(0.05 * s, 0.072 * s); return; }
       if (v === 'o') { oval(0.032 * s, 0.042 * s); return; }
+    }
+    // UDIN handsome resting mouths: warm natural smile, soft lower lip, tiny corner dimple (lip-sync visemes above unchanged in shape)
+    if (handsome && (m === 'smile' || m === 'calm' || m === 'line' || m === 'flat' || m === 'smirk' || m === 'frown')) {
+      if (m === 'frown') { brush(g, [-0.032, 0.014], [0.0, -0.008], [0.032, 0.016], 0.003, 0.0085, 0.003, '#8a4636'); return; }
+      const lift = m === 'smile' || m === 'calm' ? 0.014 : m === 'smirk' ? 0.01 : 0.004;
+      brush(g, [-0.038, -0.002], [0.0, 0.012 + lift], [0.042, -0.004 - lift], 0.003, 0.009, 0.003, '#8a4636');
+      brush(g, [-0.02, 0.016 + lift * 0.5], [0.002, 0.024 + lift * 0.5], [0.024, 0.014], 0.002, 0.006, 0.002, 'rgba(196,112,88,.55)');   // lower-lip hint
+      if (m === 'smile' || m === 'calm' || m === 'smirk') brush(g, [0.04, -0.012 - lift], [0.048, -0.006 - lift], [0.046, 0.002], 0.002, 0.0045, 0.002, 'rgba(138,70,54,.7)');
+      return;
     }
     // ---------------- resting mouths (8-14 % HW) + peak shapes ----------------
     g.beginPath();
@@ -1165,7 +1304,7 @@ export function mouthTex(m: MouthK, v: string = 'rest', k = 1): PartTex {
     else if (m === 'tiny') oval(0.011, 0.022, false);
     else if (m === 'sheep') { g.moveTo(-0.034, -0.004); for (let i = 1; i <= 6; i++) g.lineTo(-0.034 + i * 0.012, 0.006 - (i % 2 ? 0.0 : 0.009) - (i === 6 ? 0.012 : 0) + (i === 3 ? 0.006 : 0)); g.lineWidth = 0.0075; g.stroke(); }
     else if (m === 'wavy') { g.moveTo(-0.03, 0.006); for (let i = 1; i <= 5; i++) g.lineTo(-0.03 + i * 0.0125, (i % 2 ? -0.005 : 0.005) - i * 0.0015); g.lineWidth = 0.0075; g.stroke(); }
-    else if (m === 'pant') { ell(g, 0, 0.012, 0.03, 0.026); g.fillStyle = MOUTH_IN; g.fill(); g.save(); g.clip(); g.beginPath(); ell(g, 0, 0.034, 0.02, 0.014); g.fillStyle = TONGUE; g.fill(); g.restore(); g.beginPath(); ell(g, 0, 0.012, 0.03, 0.026); inkS(g, L); }
+    else if (m === 'pant') { ell(g, 0, 0.012, 0.03, 0.026); g.fillStyle = MOUTH_IN; g.fill(); g.save(); g.clip(); g.beginPath(); ell(g, 0, 0.034, 0.02, 0.014); g.fillStyle = TONGUE; g.fill(); g.restore(); g.beginPath(); ell(g, 0, 0.012, 0.03, 0.026); inkS(g, L, LIP); }
   });
 }
 /** per-character face accessories that move with the face: glasses, mustache, faint blush (anchor = head centre) */
@@ -1173,6 +1312,11 @@ export function accTex(who: Who): PartTex {
   const L = LOOKS[who], st = L.stache ?? (L.mustache ? 'brush' : undefined);
   return mk(`acc3:${who}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
+    if (who === 'udin') {   // UDIN handsome: small simple nose + soft cheek warmth (moves with the face layer)
+      brush(g, [0.006, 0.014], [0.013, 0.04], [0.0, 0.06], 0.002, 0.0055, 0.002, 'rgba(146,84,58,.8)');
+      brush(g, [-0.008, 0.062], [0.0, 0.068], [0.009, 0.062], 0.002, 0.0045, 0.002, 'rgba(146,84,58,.65)');
+      for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.108, 0.078, 0.034, 0.02); g.fillStyle = 'rgba(233,150,105,.09)'; g.fill(); }
+    }
     const hc = L.hair === '#dedbe4' ? '#bfbac6' : L.hairStyle === 'powder' ? '#8a7a6a' : L.hair;
     if (st === 'brush') { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, hc, 0.007); }
@@ -1378,6 +1522,16 @@ function costumeOver(g: G, L: Look, view: View, top: number, bot: number) {
     g.beginPath(); g.arc(px - 0.012, top + 0.2, 0.017, 0.4, 5.8); g.lineWidth = 0.009; g.strokeStyle = '#a8aeb8'; rawInk++; g.stroke(); rawInk--;
     // brass rivets
     for (const sx of side ? [1] : [-1, 1]) { g.beginPath(); g.arc(ax + sx * 0.06, top + 0.172, 0.008, 0, 7); fillInk(g, '#d8b040', 0.003); }
+  }
+  if (L.outfit === 'hoodie') {
+    // UDIN: the hood itself, bunched behind the neck / hanging down the back
+    if (back) { const P = () => { g.moveTo(-0.14, top - 0.01); g.quadraticCurveTo(-0.17, top + 0.17, 0, top + 0.21); g.quadraticCurveTo(0.17, top + 0.17, 0.14, top - 0.01); g.quadraticCurveTo(0, top + 0.05, -0.14, top - 0.01); g.closePath(); };
+      inkUnder(g, P, 0.6); g.beginPath(); P(); g.fillStyle = '#2a2731'; g.fill(); celBand(g, P, 0.03, -0.01); g.beginPath(); P(); inkS(g, 0.009);
+      lineP([[0, top + 0.03], [0, top + 0.19]], 0.005, 'rgba(36,23,38,.4)'); }
+    else if (side) { const P = () => { g.moveTo(-0.16, top + 0.02); g.quadraticCurveTo(-0.19, top + 0.13, -0.1, top + 0.16); g.quadraticCurveTo(-0.03, top + 0.12, -0.04, top + 0.03); g.quadraticCurveTo(-0.1, top - 0.015, -0.16, top + 0.02); g.closePath(); };
+      inkUnder(g, P, 0.6); g.beginPath(); P(); g.fillStyle = '#2a2731'; g.fill(); g.beginPath(); P(); inkS(g, 0.009); }
+    else for (const sx of [-1, 1]) { const P = () => { g.moveTo(sx * 0.055, top + 0.045); g.quadraticCurveTo(sx * 0.17, top + 0.06, sx * 0.185, top + 0.005); g.quadraticCurveTo(sx * 0.16, top - 0.045, sx * 0.09, top - 0.03); g.quadraticCurveTo(sx * 0.05, top - 0.005, sx * 0.055, top + 0.045); g.closePath(); };
+      inkUnder(g, P, 0.6); g.beginPath(); P(); g.fillStyle = '#2a2731'; g.fill(); g.beginPath(); P(); inkS(g, 0.0085); }
   }
   if (L.outfit === 'robe' && L.hood && !side) {
     // hood: thick fold around the neck (front) / hanging hood (back)
