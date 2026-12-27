@@ -2,7 +2,7 @@ import {Config} from '@remotion/cli/config';
 import path from 'path';
 import fs from 'fs';
 // Headless CI has no GPU: force SwiftShader software WebGL even when CLI passes --gl=angle
-Config.setChromiumFlags({'use-angle': 'swiftshader', 'enable-unsafe-swiftshader': true});
+Config.setChromiumFlags({'use-angle': 'swiftshader', 'enable-unsafe-swiftshader': true, 'disable-dev-shm-usage': true, 'js-flags': '--max-old-space-size=8192'});
 // @story = src/videos/<active video>.
 // The GitHub Actions workflow (.github/workflows/render.yml) is hardcoded to
 // VIDEO=udin and cannot be edited by Muse (no workflows permission), so the
