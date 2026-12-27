@@ -1,11 +1,10 @@
-// KEPIKIRAN set: downtown sidewalk + grocery facade, plus story boards (comment bubbles, loop, alarm, checklist, moon).
+// KEPIKIRAN set: pedesaan backdrop (sawah terraces, blue mountains, village houses, bamboo fences,
+// small river) per Abdul 2026-12-27 — cool, calm, safe, beautiful view — plus the story boards.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {shotAt} from '../../engine/core/clock';
-import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';
-import {Town, StreetClock} from '../../engine/kits/downtown/town';
-import {Car} from '../../engine/kits/downtown/street';
+import {Pedesaan} from '../../engine/kits/pedesaan/pedesaan';
 import type {Stage} from './stage';
 import {WORDS_REAL} from './timeline';
 // board swap times (voice seconds): loop -> bakso gag, kesimpulan -> tidur board at "Malam ini,"
@@ -16,8 +15,8 @@ const TIDUR_AT = wordAt('malam', 60);
 // public/udin/voice.mp3.b64 -> public/udin/voice.mp3; saat render kepikiran, isi .b64 itu
 // diganti voice kepikiran (aslinya tersimpan di public/kepikiran/).
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'udin/voice.mp3', bed: null};
-export const useSetData = () => useMats();
-type P = {d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
+export const useSetData = () => null;
+type P = {d: unknown; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 type Kind = 'hook' | 'loop' | 'bakso' | 'alarm' | 'solusi' | 'kesimpulan' | 'tidur';
 const boardTex = (kind: Kind) => {
   const c = document.createElement('canvas'); c.width = 512; c.height = 640;
@@ -105,11 +104,12 @@ const Board: React.FC<{kind: Kind; p: [number, number, number]}> = ({kind, p}) =
       <boxGeometry args={[0.06, 0.85, 0.06]} /><meshToonMaterial color="#5a3a20" /></mesh>)}
   </group>);
 };
-export const SetBefore: React.FC<P> = ({d, f, st, tod}) => {
+export const SetBefore: React.FC<P> = ({f}) => {
   const shot = shotAt(f).name;
+  const tod = shot === 'hook' || shot === 'malam' || shot === 'tidur' ? 'night' as const
+    : shot === 'solusi' ? 'golden' as const : 'day' as const;
   return (<>
-    <Set m={d} f={f} /><Town tod={shot === 'solusi' ? 'golden' : tod} /><StreetClock hours={st.clock} />
-    {st.cars.map((c, i) => <Car key={i} c={c} />)}
+    <Pedesaan tod={tod} f={f} />
     {shot === 'hook' && <Board kind="hook" p={[1.15, 1.55, 6.55]} />}
     {shot === 'malam' && <Board kind={f / 30 >= BAKSO_AT ? 'bakso' : 'loop'} p={[1.05, 1.25, 6.55]} />}
     {shot === 'otak' && <Board kind="alarm" p={[-1.35, 1.5, 6.55]} />}

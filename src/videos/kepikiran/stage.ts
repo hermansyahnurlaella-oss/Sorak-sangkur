@@ -1,4 +1,4 @@
-// KEPIKIRAN staging: Udin (blue shirt, phone always in right hand, seed 7) on the downtown sidewalk.
+// KEPIKIRAN staging: Udin (kaos hitam RUANG GELAP, phone always in right hand, seed 7) on the village path.
 // Identity timeline: frame = voice seconds * 30. Lip-sync only on the quoted comment (skill rule).
 import {TOTAL, shotAt, W, type V3} from '../../engine/core/clock';
 import {PersonP, seq, sayRange} from '../../engine/chars/rig';
@@ -14,7 +14,7 @@ const udin = (p: V3, extra: Partial<PersonP> = {}): PersonP =>
   ({who: 'udin', p, seed: 7, prop: 'phone', propHand: 'R', sleeve: '#1d1b21', ...extra});
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [];
-  K.push({p: [6.75, 0, 10.6], ry: Math.PI, col: '#2f4f6a'}, {p: [-6.75, 0, 10.6], ry: Math.PI, col: '#a8443a'});
+  // pedesaan backdrop: no cars on the village path
   const clock = s.name === 'hook' || s.name === 'malam' ? 12 : s.name === 'tidur' ? 12.8 : s.name === 'solusi' ? 9.5 : 12;
   switch (s.name) {
     case 'hook':
