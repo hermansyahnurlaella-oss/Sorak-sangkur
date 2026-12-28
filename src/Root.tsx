@@ -5,3 +5,5 @@ export const Root = () => (<>
   <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
   <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={540} height={960} />
 </>);
+
+// Render scroll: Preview 540x960 (terbukti), upscale 720x1280 setelah render.
