@@ -14,7 +14,7 @@ const TOA_AT = wordAt('sekarang,', 17);
 const KESIMPULAN_AT = wordAt('kesimpulannya,', 50);
 const MULAI_AT = wordAt('jadi', 56);
 // AUDIO.voice 'gagal/voice.mp3' (file asli di public/gagal/; tahap render menyesuaikan jalur workflow).
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'gagal/voice.mp3', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'udin/voice.mp3', bed: null};
 export const useSetData = () => null;
 type P = {d: unknown; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 type Kind = 'hook' | 'penonton' | 'cabai' | 'malu' | 'toa' | 'data' | 'sibuk' | 'coba' | 'kesimpulan' | 'mulai';
