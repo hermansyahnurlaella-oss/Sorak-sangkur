@@ -9,7 +9,7 @@
 // emotion layers (flood, steam, tears, blush, pale, soot ...) come from the expression or `fx`.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, Who, View, Expr, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex,
+import {CART_K, SK, LOOKS, FACE, Who, View, Expr, HandK, EXPR, PartTex, InkFill, limbTex, neckTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex,
   basketTex, xrayLimb, xrayHand, xrayBodyTex, xrayHeadTex, sweatTex, puffTex, tearTex, streamTex, tickTex, veinTex, blushTex, propTex, PROP_UPRIGHT, type PropK, type EyeK, type Skin, type ExprFx, type HatKind, pinchTip, handR} from './charparts';
 import {lipAt, autoAccents, type Say, type Word3, type Vis} from './lipsync';
 export {sayRange, quotes, wordsTL, lipTrack, autoAccents} from './lipsync';
@@ -689,7 +689,7 @@ const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: numbe
   if (!rot) return <mesh geometry={unit} material={mat(p, far, op)} position={[px + x, py + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} renderOrder={ro} />;
   return <group renderOrder={go} position={[x, y, z]} rotation={[0, 0, rot]}><mesh geometry={unit} material={mat(p, far, op)} position={[px, py, 0]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} renderOrder={ro} /></group>;
 };
-const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
+const IF: React.FC<{t: InkFill; sx?: number; sy?: number; far?: boolean; z?: number}> = ({t, sx = 1, sy = 1, far, z = 0}) => <><Part p={t.ink} sx={sx} sy={sy} far={far} z={z} /><Part p={t.fill} sx={sx} sy={sy} far={far} z={z + 0.0015} /></>;
 
 const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: number; head: number}> = {
   front: {lL: 0, lR: 0.0004, body: 0.012, aL: 0.02, aR: 0.026, head: 0.036},
@@ -740,6 +740,7 @@ function HeadFx({fx, fs, f, s, rx, ry, view, sweat, turnX}: {fx: Fx; fs: number;
 
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms, rolled = !!L.rolled, hs = handStyle(c);
+  const PK = L.prop ?? {}, torsoK = PK.torso ?? 1, legK = PK.leg ?? 1, armK = PK.arm ?? 1, limbK = PK.limb ?? 1, shoulderK = PK.shoulder ?? 1, hipK = PK.hip ?? 1, neckExtra = PK.neck ?? 0, eyeK2 = PK.eye ?? 1, handK = PK.hand ?? 1;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
   const sp = vel ? Math.hypot(vel.x, vel.z) : 0;
@@ -756,12 +757,12 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
   const XR = !!fx.xray;
-  const thigh = XR ? xrayLimb(SK.T, 0.034, 0.03) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveU', SK.T, L.pants ?? '#39415a') : limbTex('leg', SK.T),   // UDIN: shorts cover the thigh
-    shin = XR ? xrayLimb(SK.S, 0.03, 0.025) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveF', SK.S, L.skin, '') : limbTex('shin', SK.S),   // UDIN: bare lower legs under the shorts
+  const thigh = XR ? xrayLimb(SK.T * legK, 0.034, 0.03) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveU', SK.T * legK, L.pants ?? '#39415a', '#efe2c4', limbK) : limbTex('leg', SK.T * legK, '#f2d6bd', '#efe2c4', limbK),   // UDIN: shorts cover the thigh
+    shin = XR ? xrayLimb(SK.S * legK, 0.03, 0.025) : (L.outfit === 'hoodie' || L.outfit === 'tshirt') ? limbTex('sleeveF', SK.S * legK, L.skin, '', limbK) : limbTex('shin', SK.S * legK, '#f2d6bd', '#efe2c4', limbK),   // UDIN: bare lower legs under the shorts
     foot = XR ? xrayHand(0.03) : footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress' || L.outfit === 'gown');
   const slv = c.sleeve ? (typeof c.sleeve === 'string' ? c.sleeve : (L as any).main ?? '#f2eee4') : '';
-  const ua = XR ? xrayLimb(SK.UA, 0.03, 0.026) as any : slv ? limbTex('sleeveU', SK.UA, slv) : L.armCol ? limbTex('sleeveU', SK.UA, L.armCol) : rolled ? limbTex('sleeveU', SK.UA, L.main) : limbTex(big ? 'bigU' : 'arm', SK.UA, FACE),
-    fa = XR ? xrayLimb(SK.FA, 0.026, 0.022) as any : L.outfit === 'tshirt' ? limbTex('sleeveF', SK.FA, L.skin, '') : slv ? limbTex('sleeveF', SK.FA, slv, '') : L.armCol ? limbTex('sleeveF', SK.FA, L.armCol, '') : rolled ? limbTex('sleeveF', SK.FA, '#3a2a2c', L.main) : limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
+  const ua = XR ? xrayLimb(SK.UA * armK, 0.03, 0.026) as any : slv ? limbTex('sleeveU', SK.UA * armK, slv, '#efe2c4', limbK) : L.armCol ? limbTex('sleeveU', SK.UA * armK, L.armCol, '#efe2c4', limbK) : rolled ? limbTex('sleeveU', SK.UA * armK, L.main, '#efe2c4', limbK) : limbTex(big ? 'bigU' : 'arm', SK.UA * armK, FACE, '#efe2c4', limbK),
+    fa = XR ? xrayLimb(SK.FA * armK, 0.026, 0.022) as any : L.outfit === 'tshirt' ? limbTex('sleeveF', SK.FA * armK, L.skin, '', limbK) : slv ? limbTex('sleeveF', SK.FA * armK, slv, '', limbK) : L.armCol ? limbTex('sleeveF', SK.FA * armK, L.armCol, '', limbK) : rolled ? limbTex('sleeveF', SK.FA * armK, '#3a2a2c', L.main, limbK) : limbTex(big ? 'bigF' : 'fore', SK.FA * armK, FACE, '#efe2c4', limbK);
   const ex = EXPR[p.expr], eo = (p as any).eyeO as EyeK | undefined;
   const eyeK: EyeK = fs.eye ?? eo ?? (p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? 'blink' : ex.e);
   // skin (flood rises over 8 f from the closed-eye frame of the switch, wave keeps moving)
@@ -769,36 +770,36 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   if (fx.flood) { const age = fx.floodAt !== undefined ? f - fx.floodAt : fxAge - 1; if (age >= 0) { sk.flood = fx.flood; sk.lvl = Math.round(cl(age / 8) * 12) / 12; sk.ph = Math.floor(f / 3) % 4; sk.dark = fx.dark; } }
   if (fx.pale) sk.pale = true; if (fx.green) sk.green = true; if (fx.soot) sk.soot = true; if (fx.spikes) sk.spikes = true;
   // ---- ground solve: the lower foot stays on the floor
-  const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
+  const drop = (l: Leg) => SK.T * legK * (1 - l[3]) * Math.cos(l[0]) + SK.S * legK * Math.cos(l[0] + l[1]) + SK.FH;
   const hipY = Math.max(drop(p.lL), drop(p.lR)) + p.y;
   const torsoRot = -p.lean + p.tilt;
   const leg = (l: Leg, s2: number, x: number, z: number, far: boolean) => (
     <group renderOrder={GO} position={[x, 0, z]} rotation={[0, 0, s2 * l[0]]}>
       <IF t={thigh} sy={1 - l[3]} far={far} />
-      <group renderOrder={GO} position={[0, -SK.T * (1 - l[3]), 0]} rotation={[0, 0, s2 * l[1]]}>
+      <group renderOrder={GO} position={[0, -SK.T * legK * (1 - l[3]), 0]} rotation={[0, 0, s2 * l[1]]}>
         <IF t={shin} far={far} />
-        <group renderOrder={GO} position={[0, -SK.S, 0]} rotation={[0, 0, -s2 * (l[0] + l[1]) + s2 * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
+        <group renderOrder={GO} position={[0, -SK.S * legK, 0]} rotation={[0, 0, -s2 * (l[0] + l[1]) + s2 * l[2]]}><IF t={foot} sx={handK * (L.variant ? 1.45 : 1)} sy={handK * (L.variant ? 1.3 : 1)} far={far} z={0.0002} /></group>
       </group>
     </group>);
   const propOn = !!c.prop && (c.propFrom === undefined || f >= c.propFrom) && (c.propUntil === undefined || f < c.propUntil);
   const arm = (a: Arm, s2: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, isR: boolean) => {
-    const gl = c.glove ?? L.glove, ht = XR ? xrayHand(handR(hs)) : gl ? handTex(hand, 'glove', gl) : handTex(hand, hs, FACE), comp = -(torsoRot + s2 * (a[0] + a[1] + a[2]));
+    const gl = c.glove ?? L.glove, ht = XR ? xrayHand(handR(hs)) : gl ? handTex(hand, 'glove', gl) : handTex(hand, hs, L.variant ? L.skin : FACE), comp = -(torsoRot + s2 * (a[0] + a[1] + a[2]));
     const hasProp = propOn && ((c.propHand ?? 'R') === 'R') === isR;
     return (
-      <group renderOrder={GO} position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s2 * a[0]]}>
+      <group renderOrder={GO} position={[x, SK.SY * torsoK * p.tsy + p.sh, z]} rotation={[0, 0, s2 * a[0]]}>
         <IF t={ua} sy={st} far={far} />
-        <group renderOrder={GO} position={[0, -SK.UA * st, 0]} rotation={[0, 0, s2 * a[1]]}>
+        <group renderOrder={GO} position={[0, -SK.UA * armK * st, 0]} rotation={[0, 0, s2 * a[1]]}>
           <IF t={fa} sy={st} far={far} />
-          <group renderOrder={GO} position={[0, -SK.FA * st, 0]} rotation={[0, 0, s2 * a[2]]}>
+          <group renderOrder={GO} position={[0, -SK.FA * armK * st, 0]} rotation={[0, 0, s2 * a[2]]}>
             {hasProp && PROP_UPRIGHT[c.prop!] && <group renderOrder={GO} position={hand === 'pinch' ? [pinchTip(handR(hs))[0], -pinchTip(handR(hs))[1], 0.0006] : [0, 0, 0]} rotation={[0, 0, comp - p.rz]}><Part p={propTex(c.prop!)} y={hand === 'pinch' ? -0.03 : 0} z={0.0003} far={far} /></group>}
             {hasProp && !PROP_UPRIGHT[c.prop!] && <Part p={propTex(c.prop!)} z={0.0001} far={far} />}
-            <IF t={ht} far={far} z={0.0004} />
+            <IF t={ht} sx={handK} sy={handK} far={far} z={0.0004} />
             {basket && <group renderOrder={GO} rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
           </group>
         </group>
       </group>);
   };
-  const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
+  const shx = side ? [-0.025, 0.02] : [-SK.SX * shoulderK, SK.SX * shoulderK], hipx = side ? [-0.012, 0.012] : [-SK.HX * hipK, SK.HX * hipK];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
   const hat = hatTex(c.who, view, c.hat !== undefined || c.plume !== undefined ? {hat: c.hat, plume: c.plume} : undefined);
   const vk = (p as any).vk ?? 1;
@@ -813,17 +814,18 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {leg(p.lL, sg, hipx[0], Z.lL, side)}
             {leg(p.lR, 1, hipx[1], Z.lR, false)}
             <group renderOrder={GO} position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
-              <Part p={XR ? xrayBodyTex(c.who, view) : bodyTex(c.who, view, !!p.kneel)} z={Z.body} sy={p.tsy} />
+              <Part p={XR ? xrayBodyTex(c.who, view) : bodyTex(c.who, view, !!p.kneel)} z={Z.body} sy={p.tsy * torsoK} />
+              {L.variant && neckExtra > 0.004 && !XR && <group renderOrder={GO} position={[0, SK.NECK * torsoK * p.tsy + neckExtra * 0.68, Z.body + 0.001]}><IF t={neckTex(L.skin, L.variant === 'premium' ? 1.3 : 1.38)} sy={0.48 + neckExtra * 3.2} /></group>}
               {arm(p.aL, sg, shx[0], (p.af ?? 0) & 2 ? Z.head + 0.012 : Z.aL, side, p.stL, p.hL, false, false)}
               {arm(p.aR, 1, shx[1], (p.af ?? 0) & 1 ? Z.head + 0.014 : Z.aR, false, p.stR, p.hR, !!c.basket, true)}
-              <group renderOrder={GO} position={[p.jit, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
+              <group renderOrder={GO} position={[p.jit, SK.NECK * torsoK * p.tsy + neckExtra + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
                 <group renderOrder={GO} position={[0, SK.HC * hk, 0]} scale={[2 - p.hsq, p.hsq, 1]}>
                   <Part p={XR ? xrayHeadTex(c.who) : headTex(c.who, view, sk)} />
                   {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress */}
                   {!back && !XR && <group renderOrder={GO} position={[turnX, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
-                    <Part p={eyesTex(eyeK, p.look * 2.2, !!L.handsome)} x={p.look * 0.024} y={-0.004} z={0.001} />
-                    <Part p={browsTex(ex.b, !!L.handsome)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
-                    <Part p={mouthTex(ex.m, p.vis, vk, !!L.handsome)} x={p.look * 0.016 + (side ? 0.012 : 0) + 0.004} y={-0.112} z={0.001} />
+                    <Part p={eyesTex(eyeK, p.look * 2.2, !!L.handsome, L.variant)} x={p.look * 0.024} y={-0.004} z={0.001} sx={eyeK2} sy={eyeK2} />
+                    <Part p={browsTex(ex.b, !!L.handsome, L.variant)} x={p.look * 0.014} y={(L.variant === 'refD' || L.variant === 'refE' || L.variant === 'final' ? 0.098 : 0.066) + p.brow} z={0.0015} />
+                    <Part p={mouthTex(ex.m, p.vis, vk, !!L.handsome, L.variant)} x={p.look * 0.016 + (side ? 0.012 : 0) + 0.004} y={-0.112} z={0.001} />
                     <Part p={accTex(c.who)} z={0.002} />
                     {blush > 0 && <Part p={blushTex()} y={-0.058} z={0.0006} op={blush} />}
                   </group>}
@@ -840,7 +842,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
 };
 
 /** hand style used by the renderer (radius / colour family) */
-function handStyle(c: PersonP): boolean | 'pale' | 'glove' { const L = LOOKS[c.who]; return (c.glove ?? L.glove) ? 'glove' : L.bigArms ? true : L.paleHands ? 'pale' : false; }
+function handStyle(c: PersonP): boolean | 'pale' | 'glove' { const L = LOOKS[c.who]; return (c.glove ?? L.glove) ? 'glove' : L.bigArms ? true : (L.paleHands || L.variant) ? 'pale' : false; }
 /** VIDEO5: world position of a hand (default: the PINCH TIP of the right hand, i.e. exactly where `holdUp`/`holdOut` hold the
  *  drop's tail) for a person at frame f, seen from camera position `cam`. Use it to parent a 3-D kit prop to the fingers.
  *  `at`: 'pinch' (pinch tip), 'hand' (hand centre). Same view/facing logic as <Character>. */
