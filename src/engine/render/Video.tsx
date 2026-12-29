@@ -9,7 +9,8 @@ import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {Character, setCharTint} from '../chars/rig';
-import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
+import * as SET from '@story/set';
+const {AUDIO, SetBefore, SetAfter, useSetData} = SET as any;
 import {sideState, trAt, flashCutOverlay, applySide, twoSided, styleOf, type SideState, type SideKey} from './side';
 import {Post} from './Post';
 import {MoodLights, Shafts, Dust, Practicals, ContactShadows} from './fx';
@@ -71,6 +72,16 @@ const Watermark: React.FC<{width: number}> = ({width}) => {
 export const Video: React.FC = () => {
   const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30;
   const d = useSetData();
+  // opt-in flat 2D format: a story whose set.tsx exports FlatScene renders DOM/SVG only
+  // (cream-paper listicle style), skipping the WebGL scene entirely.
+  const FlatScene = (SET as any).FlatScene as React.FC | undefined;
+  if (FlatScene) return (
+    <AbsoluteFill style={{backgroundColor: '#f4ecd9'}}>
+      {AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
+      {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
+      <FlatScene />
+    </AbsoluteFill>
+  );
   const tr = trAt(rt);
   // primary side = the take that owns this frame; during a dissolve a second canvas renders the other take
   const dissolve = tr && twoSided(tr.t.kind);
